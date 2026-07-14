@@ -1,23 +1,25 @@
-import logo from './logo.svg';
+import 'bootstrap/dist/css/bootstrap.min.css'
+import 'bootstrap/dist/js/bootstrap.bundle.min.js'
+
 import './App.css';
+import Registerpage from './component/Registerpage';
+import { BrowserRouter, Routes , Route } from 'react-router-dom';
+import Loginpage from './component/Loginpage';
+import Dashboard from './component/Dashboard';
+import AddUser from './component/AddUser';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Loginpage />} />
+        <Route path='/adduser' element={<AddUser />} />
+        <Route path="/login" element={<Registerpage />}/> 
+        <Route path = "/display" element={<Dashboard />} />
+        
+      </Routes>
+      </BrowserRouter>
     </div>
   );
 }
